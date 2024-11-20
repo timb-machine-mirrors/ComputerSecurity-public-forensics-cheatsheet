@@ -1,0 +1,46 @@
+stages:
+  - build_sheet
+  - upload_sheet
+  - release_sheet
+
+
+
+build:
+  stage: build_sheet
+  image: 
+    name: gitlab-registry.cern.ch/computersecurity/public/tools/cheatsheet-builder:v1.0.0 
+    entrypoint: [""]
+  variables:
+    CHEAT_TITLE: "Basic FORENSICS Cheatsheet"
+    CHEAT_VERSION: $CI_COMMIT_TAG
+    CHEAT_URL: "https://cern.ch/forensics"
+  script:
+    - cp -r $CI_PROJECT_DIR/files /data/
+    - cd /data;./render.sh
+    - cp /data/out/cheatsheet.pdf $CI_PROJECT_DIR/
+  artifacts:
+    when: always
+    paths: 
+      - cheatsheet.pdf 
+  rules:
+    - if: $CI_COMMIT_TAG
+  
+upload:
+  stage: upload_sheet_
+  image: curlimages/curl:latest
+  script:
+    - 'curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file cheatsheet.pdf "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/cheatsheet-builder/${CI_COMMIT_TAG}/cern-forensics-cheatsheet-$CI_COMMIT_TAG.pdf"'
+  rules:
+    - if: $CI_COMMIT_TAG
+
+release:
+  stage: release_sheet
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  script: 
+    - FILE_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/forensics-cheatsheet/${CI_COMMIT_TAG}/cern-forensics-cheatsheet-$CI_COMMIT_TAG.pdf"
+    - release-cli create --name "Release $CI_COMMIT_TAG" --description "Forensics cheatsheet" 
+      --tag-name $CI_COMMIT_TAG 
+      --assets-link '{"name":"cern-forensics-cheatsheet-$CI_COMMIT_TAG.pdf","url":"'"$FILE_URL"'","link_type":"package"}'
+  rules:
+    - if: $CI_COMMIT_TAG
+

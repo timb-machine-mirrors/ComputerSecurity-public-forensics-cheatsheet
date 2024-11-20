@@ -1,0 +1,12 @@
+## Report Incident
+- TLP and PAP
+- Incident date and time
+- Actions taken
+- Type of observed activity
+- Detailed narrative of the event
+- Severity/impact of the incident
+- Organization name and contact details
+- Number and type of systems affected
+- People informed
+- Resources available for the incident
+- Indicators of Compromise
