@@ -26,7 +26,7 @@ build:
     - if: $CI_COMMIT_TAG
   
 upload:
-  stage: upload_sheet_
+  stage: upload_sheet
   image: curlimages/curl:latest
   script:
     - 'curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file cheatsheet.pdf "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/cheatsheet-builder/${CI_COMMIT_TAG}/cern-forensics-cheatsheet-$CI_COMMIT_TAG.pdf"'
