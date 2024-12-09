@@ -6,6 +6,12 @@
 root# ./chkrootit #Global checks
 root# ./chkproc -p 3 -v #Find hidden pids
 ```
+### Use `ftrace` to compare modules loaded and find "hiddenmodule"
+```bash-console
+root# diff -u <(lsmod|tail -n +2|awk '{print $1}'|sort)  <(cat /sys/kernel/tracing/available_filter_functions |sed -n 's/.*\[\([^]]*\)\].*/\1/p' |sort|uniq)|grep ^+
++++ /dev/fd/62    2024-12-05 03:09:24.532728700 +0530
++hiddenmodule
+```
 
 ### Use `tracee` to look for hooks
 ```bash-console
@@ -17,7 +23,6 @@ root# timeout 30 ./tracee-ebpf-static --events hooked_proc_fops,hooked_syscall
 ```bash-console
 root# strace -f -e execve -p $PID
 ```
-
 
 ### Using `ptcpdump` to check what process is doing a particular connection (and even from what container):
 

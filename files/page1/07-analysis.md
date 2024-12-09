@@ -26,6 +26,7 @@
 ## Other
 - Kernel Modules: `lsmod`, `*.ko`
 - Hidden files: `/dev/shm`
+- Compare `lsmod` and modules listed in `/sys/kernel/tracing/available_filter_functions`
 - Fake kernel threads:
 ```bash-console
 root# ps -U root -u root -o comm=,pid |grep '\['
