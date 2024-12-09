@@ -26,6 +26,10 @@
 ## Other
 - Kernel Modules: `lsmod`, `*.ko`
 - Hidden files: `/dev/shm`
+```bash-console
+   #Fake kernel threads
+# ps -U root -u root -o comm=,pid |grep '\['
+```
 
 ## Network
 
