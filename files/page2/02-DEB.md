@@ -1,33 +1,29 @@
 # Verifying DEB packages
 
-Verify that a binary (sshd) has not been modified
+### Verify that a binary (sshd) has not been modified
+
 ```bash-console
-# dpkg -S /usr/sbin/sshd
+$ dpkg -S /usr/sbin/sshd
 openssh-server: /usr/sbin/sshd
-# dpkg --verify openssh-server 
-   # Package info
-# dpkg-query --show --showformat='${Installed-Size} ${Package} ${Version} ${Architecture} ${Status}\n'  openssh-server
-# apt info openssh-server
+$ dpkg --verify openssh-server #MD5 checksum only 
+$ apt info openssh-server 
+$ export PACKAGE=$(dpkg-query --show --showformat='${Package}=${Version}'  openssh-server)
 ```
 
-Verify hash of file for further investigations
+### Verify hash of file for further investigations
 
 ```bash-console
 $ grep usr/sbin/sshd /var/lib/dpkg/info/openssh-server.md5sums
-103bf863c699599af45dbdabd96d101a  usr/sbin/sshd
 $ openssl md5sum /usr/sbin/sshd
-MD5(/usr/sbin/sshd)= 103bf863c699599af45dbdabd96d101a
+# openssl sha256 /usr/sbin/sshd
 ```
 
-Verify hash from a non-installed RPM (downloaded)
+### Verify hash from a non-installed deb (from another clean machine)
 
 ```bash-console
-$ apt download $(dpkg-query --show --showformat='${Package}=${Version}'  openssh-server)
-$ ....
-```
-
-Verify basic data from internal database vs donwloaded RPM
-```bash-console
-$ rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE} %{SIGPGP:pgpsig} %{SIGGPG:pgpsig}\n' ${PACKAGE}
-$ rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE} %{SIGPGP:pgpsig} %{SIGGPG:pgpsig}\n' -p ./${PACKAGE}.rpm
+$ apt download $PACKAGE
+$ dpkg-deb -e FILE.deb metadata
+$ grep usr/sbin/sshd metadata/md5sums 
+$ dpkg-deb -x FILE.deb contents
+$ openssl sha256 contents/usr/sbin/sshd 
 ```

@@ -12,10 +12,13 @@ $ TODAY=$(date +'%Y-%m-%d')
 $ docker comit "$CONTAINER_ID" evidences-$TODAY
 $ docker save image evidences-$TODAY -o evidences-$TODAY.tar
 ```
+
 ### Use trivy to scan the container:
+
 ```bash-console
 $ trivy image evidences-$TODAY
 ```
+
 ### Go to last layer of modifications:
 
 ```bash-console
