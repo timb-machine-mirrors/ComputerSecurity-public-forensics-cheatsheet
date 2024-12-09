@@ -9,6 +9,10 @@
 - <https://github.com/microsoft/avml> Acquire Volatile Memory (Linux)
 - <https://www.tcpdump.org/> tcpdump
 - <https://www.wireshark.org/docs/man-pages/tshark.html> tshark
-- <https://github.com/bpftrace/bpftrace> bpftrace
+- <https://www.chkrootkit.org/download/> Chkrootkit
+- <https://github.com/YJesus/Unhide> Unhide
+- <https://github.com/aquasecurity/tracee/releases> Tracee
 - <https://github.com/mozillazg/ptcpdump> ptcpdump
+- <https://github.com/aquasecurity/trivy/releases> Trivy
+- <https://github.com/bpftrace/bpftrace> bpftrace
 - <https://github.com/gojue/ecapture> ecapture
