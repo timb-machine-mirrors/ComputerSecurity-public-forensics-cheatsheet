@@ -28,7 +28,6 @@ root# ./ptcpdump -i any --container-name BBBB #What activity container BBBB has?
 
 ### Using `bpftrace` examples
 
-
 ```bash-console
 root# bpftrace -e 'tracepoint:syscalls:sys_enter_execve{
     printf("%s[%d]: file: %s, a[1]:%s a[2]:%s a[3]:%s\n", comm, pid, str(args->filename), str(args->argv[1]), str(args->argv[2]), str(args->argv[3]));

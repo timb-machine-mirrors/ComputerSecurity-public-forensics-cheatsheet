@@ -12,7 +12,7 @@
 - <https://www.chkrootkit.org/download/> Chkrootkit
 - <https://github.com/YJesus/Unhide> Unhide
 - <https://github.com/aquasecurity/tracee/releases> Tracee
-- <https://github.com/mozillazg/ptcpdump> ptcpdump
 - <https://github.com/aquasecurity/trivy/releases> Trivy
-- <https://github.com/bpftrace/bpftrace> bpftrace
-- <https://github.com/gojue/ecapture> ecapture
+- <https://github.com/mozillazg/ptcpdump/releases> ptcpdump
+- <https://github.com/bpftrace/bpftrace/releases> bpftrace
+- <https://github.com/gojue/ecapture/releases> ecapture

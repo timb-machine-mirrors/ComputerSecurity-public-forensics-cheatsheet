@@ -3,8 +3,8 @@
 ### Verify that a binary (sshd) has not been modified
 
 ```bash-console
-$ rpm -vqV $(rpm -qf /usr/sbin/sshd) # Silent mode
-$ rpm -qV $(rpm -qf /usr/bin/sshd)
+$ rpm -vqV $(rpm -qf /usr/sbin/sshd)
+$ rpm -qV $(rpm -qf /usr/bin/sshd) #Silent mode
 $ PACKAGE=$(rpm -qf /usr/sbin/sshd)
 ```
 
