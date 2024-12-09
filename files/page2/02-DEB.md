@@ -15,7 +15,7 @@ $ export PACKAGE=$(dpkg-query --show --showformat='${Package}=${Version}'  opens
 ```bash-console
 $ grep usr/sbin/sshd /var/lib/dpkg/info/openssh-server.md5sums
 $ openssl md5sum /usr/sbin/sshd
-# openssl sha256 /usr/sbin/sshd
+$ openssl sha256 /usr/sbin/sshd
 ```
 
 ### Verify hash from a non-installed deb (from another clean machine)
