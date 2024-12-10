@@ -6,11 +6,9 @@
 root# ./chkrootit #Global checks
 root# ./chkproc -p 3 -v #Find hidden pids
 ```
-### Use `ftrace` to compare modules loaded and find "hiddenmodule"
+### Use `ftrace` (loaded modules vs functions/modules ) 
 ```bash-console
-root# diff -u <(lsmod|tail -n +2|awk '{print $1}'|sort)  <(cat /sys/kernel/tracing/available_filter_functions |sed -n 's/.*\[\([^]]*\)\].*/\1/p' |sort|uniq)|grep ^+
-+++ /dev/fd/62    2024-12-05 03:09:24.532728700 +0530
-+hiddenmodule
+root# diff -u <(lsmod|tail -n +2|awk '{print $1}'|sort)  <(cat /sys/kernel/tracing/available_filter_functions |sed -n 's/.*\[\([^]]*\)\].*/\1/p' |sort|uniq)|tail -n +3|grep '^+'
 ```
 
 ### Use `tracee` to look for hooks
