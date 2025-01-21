@@ -30,3 +30,9 @@ root# cd $(docker inspect --format='{{.GraphDriver.Data.UpperDir}}' "$CONTAINER_
 ```bash-console
 $ docker run -it --rm --pid=container:$CONTAINER_ID --net=container:$CONTAINER_ID   -v $(docker inspect --format='{{.GraphDriver.Data.MergedDir}}' $CONTAINER_ID):/container  --privileged cern/alma9-base
 ```
+
+### Check container attributes from filesystem (example)
+
+```bash-console
+$ jq '{"file":input_filename, "name":.Name, "running":.State.Running, "log":.LogPath , "Image":.Config.Image, "Net": .NetworkSettings.Ports}'  /var/lib/docker/containers/*/config.v2.json | jq -s
+````
