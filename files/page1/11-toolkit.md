@@ -1,18 +1,9 @@
-# Toolkit
-- <https://cern.ch/forensics> CERN Forensics
+# Links
+- <https://cern.ch/forensics> CERN Forensics docs and toolkit
 - <https://sleuthkit.org/sleuthkit/> The Sleuth Kit (TSK)
 - <https://forensics.wiki/bulk_extractor/> Bulk Extractor
 - <https://github.com/volatilityfoundation/volatility> Volatility
 - <https://github.com/tclahr/uac> Unix Artifact Collector
-- <https://github.com/504ensicsLabs/LiME> LiME
-- <https://github.com/resurrecting-open-source-projects/dcfldd> dcfldd
 - <https://github.com/microsoft/avml> Acquire Volatile Memory (Linux)
-- <https://www.tcpdump.org/> tcpdump
-- <https://www.wireshark.org/docs/man-pages/tshark.html> tshark
 - <https://www.chkrootkit.org/download/> Chkrootkit
 - <https://github.com/YJesus/Unhide> Unhide
-- <https://github.com/aquasecurity/tracee/releases> Tracee
-- <https://github.com/aquasecurity/trivy/releases> Trivy
-- <https://github.com/mozillazg/ptcpdump/releases> ptcpdump
-- <https://github.com/bpftrace/bpftrace/releases> bpftrace
-- <https://github.com/gojue/ecapture/releases> ecapture
