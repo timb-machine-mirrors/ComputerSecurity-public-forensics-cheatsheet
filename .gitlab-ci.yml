@@ -11,7 +11,7 @@ build:
     name: gitlab-registry.cern.ch/computersecurity/public/tools/cheatsheet-builder:v1.0.0 
     entrypoint: [""]
   variables:
-    CHEAT_TITLE: "Basic FORENSICS Cheatsheet"
+    CHEAT_TITLE: "Linux Forensics Cheatsheet"
     CHEAT_VERSION: $CI_COMMIT_TAG
     CHEAT_URL: "https://cern.ch/forensics"
   script:
