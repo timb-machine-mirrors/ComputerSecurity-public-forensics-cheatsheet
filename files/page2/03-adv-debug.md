@@ -13,7 +13,7 @@ root# diff -u <(lsmod|tail -n +2|awk '{print $1}'|sort)  <(cat /sys/kernel/traci
 
 ### Use `tracee` to look for hooks
 ```bash-console
-root# timeout 30 ./tracee-ebpf-static --events hooked_proc_fops,hooked_syscall
+root# timeout 30 ./tracee-ebpf-static --events hooked_proc_fops,hooked_syscall,hidden_kernel_module
 ```
 
 ### Check exec syscalls from running process
