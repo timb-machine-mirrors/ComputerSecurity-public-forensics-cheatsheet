@@ -2,7 +2,7 @@
 
 ### Generate profile (for redhat/alma9)
 ```bash-console
-(redhat/alma9)  # dnf debuginfo-install kernel-$(uname -r)
+(redhat/alma9) machine# dnf debuginfo-install kernel-$(uname -r)
 $ dwarf2json linux --system-map /boot/System.map-$(uname -r) --elf /usr/lib/debug/lib/modules/$(uname -r)/vmlinux > mycustom.json
 ```
  
