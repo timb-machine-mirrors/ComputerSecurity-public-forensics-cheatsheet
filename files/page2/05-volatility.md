@@ -16,11 +16,6 @@ $ vol.py -s . --offline -f MYAVML_FILE linux.pslist
 $ vol.py -s . --offline -f MYAVML_FILE linux.sockstat.Sockstat
 ```
 
-### List modules
-```bash-console
-$ vol.py -s .  --offline -f MYAVML_FILE linux.lsmod.Lsmod
-```
-
 ### Or use public 3rd party repo
 ```bash-console
 $ BANNERS="https://github.com/Abyss-W4tcher/volatility3-symbols"
