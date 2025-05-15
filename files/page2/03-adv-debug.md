@@ -5,6 +5,7 @@
 ```bash-console
 root# ./chkrootit #Global checks
 root# ./chkproc -p 3 -v #Find hidden pids
+root# ./unhide-linux quick
 ```
 ### Use `ftrace` (loaded modules vs functions/modules ) 
 ```bash-console
