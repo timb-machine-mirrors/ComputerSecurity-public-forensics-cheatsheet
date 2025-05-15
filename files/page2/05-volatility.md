@@ -8,17 +8,17 @@ $ dwarf2json linux --system-map /boot/System.map-$(uname -r) --elf /usr/lib/debu
  
 ### List processes (with mycustom.json in local dir)
 ```bash-console
-$ vol.py -s . --offline -f MYAVML_FILE linux.pslist
+$ ./vol.py -s . --offline -f MYAVML_FILE linux.pslist
 ```
 
 ### List network
 ```bash-console
-$ vol.py -s . --offline -f MYAVML_FILE linux.sockstat.Sockstat
+$ ./vol.py -s . --offline -f MYAVML_FILE linux.sockstat.Sockstat
 ```
 
 ### Or use public 3rd party repo
 ```bash-console
 $ BANNERS="https://github.com/Abyss-W4tcher/volatility3-symbols"
 $ export BANNERS="${BANNERS}/raw/master/banners/banners.json"
-$ vol.py -u "$BANNERS" -f MYAVML_FILE linux.pslist
+$ ./vol.py -u "$BANNERS" -f MYAVML_FILE linux.pslist
 ```

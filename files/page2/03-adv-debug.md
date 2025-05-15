@@ -33,12 +33,12 @@ root# ./ptcpdump -i any --container-name BBBB #What activity container BBBB has?
 ### Using `bpftrace` examples
 
 ```bash-console
-root# bpftrace -e 'tracepoint:syscalls:sys_enter_execve{
+root# ./bpftrace -e 'tracepoint:syscalls:sys_enter_execve{
     printf("%s[%d]: file: %s, a[1]:%s a[2]:%s a[3]:%s\n", comm, pid, str(args->filename), str(args->argv[1]), str(args->argv[2]), str(args->argv[3]));
 }' #All commands
-root# bpftrace -e 'uretprobe:/bin/bash:readline /comm=="bash"/ { time("%H:%M:%S ");printf("%-6d %s\n", pid, str(retval));}' # As typed in bash
-root# bpftrace -e 'uretprobe:/bin/bash:readline /pid == 1234/ { time("%H:%M:%S ");printf("%s\n", str(retval));}' #As typed in PID=1234
-root# bpftrace -e 'uprobe:libc:getaddrinfo { printf("%s(%d) queried DNS for %s\n", comm, pid, str(arg0));}' #DNS queries through libc
+root# ./bpftrace -e 'uretprobe:/bin/bash:readline /comm=="bash"/ { time("%H:%M:%S ");printf("%-6d %s\n", pid, str(retval));}' # As typed in bash
+root# ./bpftrace -e 'uretprobe:/bin/bash:readline /pid == 1234/ { time("%H:%M:%S ");printf("%s\n", str(retval));}' #As typed in PID=1234
+root# ./bpftrace -e 'uprobe:libc:getaddrinfo { printf("%s(%d) queried DNS for %s\n", comm, pid, str(arg0));}' #DNS queries through libc
 ```
 
 ### Use `ecapture` to extract clear text data from tls connections

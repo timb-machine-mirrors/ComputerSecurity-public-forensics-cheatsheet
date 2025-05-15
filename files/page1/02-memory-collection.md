@@ -2,7 +2,7 @@
 
 ## Full memory:
 ```bash-console
-host1# avml /tmp/mypath/memory.dmp
+host1# ./avml /tmp/mypath/memory.dmp
 ```
 ## Processes:
 ```bash-console
