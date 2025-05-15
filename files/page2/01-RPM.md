@@ -4,7 +4,7 @@
 
 ```bash-console
 $ rpm -vqV $(rpm -qf /usr/sbin/sshd)
-$ rpm -qV $(rpm -qf /usr/bin/sshd) #Silent mode
+$ rpm -qV $(rpm -qf /usr/sbin/sshd) #Silent mode
 $ PACKAGE=$(rpm -qf /usr/sbin/sshd)
 ```
 
@@ -22,7 +22,7 @@ $ yum download $PACKAGE
 $ rpm -q --dump -p ${PACKAGE}.rpm | grep ^/usr/sbin/sshd
 ```
 
-### Verify basic data from internal database vs donwloaded RPM
+### Verify basic data from internal database vs downloaded RPM
 ```bash-console
 $ rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE} %{SIGPGP:pgpsig} %{SIGGPG:pgpsig}\n' ${PACKAGE}
 $ rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE} %{SIGPGP:pgpsig} %{SIGGPG:pgpsig}\n' -p ./${PACKAGE}.rpm
