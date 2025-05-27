@@ -23,7 +23,7 @@
 
 ### Other
 - Hidden files: `/dev/shm`
-- Fake kernel threads: `ps -U root -u root -o comm=,pid |grep '\['`
+- Fake kernel threads: `find /proc -maxdepth 2 -name 'cmdline' -user root -exec grep -l '^\[' {} \;`
 
 ### kernel
 - Kernel Modules: `lsmod`, `*.ko`
