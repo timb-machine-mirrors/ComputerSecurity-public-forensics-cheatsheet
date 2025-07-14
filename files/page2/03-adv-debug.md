@@ -3,7 +3,7 @@
 ###  Use chkrootkit or unhide to find hidden processes
 
 ```bash-console
-root# ./chkrootit #Global checks
+root# ./chkrootkit #Global checks
 root# ./chkproc -p 3 -v #Find hidden pids
 root# ./unhide-linux quick
 ```

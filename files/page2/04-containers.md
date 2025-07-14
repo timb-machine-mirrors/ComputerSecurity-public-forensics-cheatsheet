@@ -9,7 +9,7 @@ $ export CONTAINER_ID=001122aabbcc
 
 ```bash-console
 $ TODAY=$(date +'%Y-%m-%d')
-$ docker comit "$CONTAINER_ID" evidences-$TODAY
+$ docker commit "$CONTAINER_ID" evidences-$TODAY
 $ docker save image evidences-$TODAY -o evidences-$TODAY.tar
 ```
 
