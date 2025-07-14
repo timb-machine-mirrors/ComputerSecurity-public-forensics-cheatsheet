@@ -46,6 +46,6 @@ forensics$ for file in fls_*.txt; do mactime -b $file > “${file/.txt/.timeline
 
 ### Unallocated space
 ```bash-console
-forensics$ blkls image.dd > ~/evidences/unallocated.blkls
+forensics$ blkls image.dd > ~/evidence/unallocated.blkls
 ```
 

@@ -9,14 +9,14 @@ $ export CONTAINER_ID=001122aabbcc
 
 ```bash-console
 $ TODAY=$(date +'%Y-%m-%d')
-$ docker commit "$CONTAINER_ID" evidences-$TODAY
-$ docker save image evidences-$TODAY -o evidences-$TODAY.tar
+$ docker commit "$CONTAINER_ID" evidence-$TODAY
+$ docker save image evidence-$TODAY -o evidence-$TODAY.tar
 ```
 
 ### Use trivy to scan the container:
 
 ```bash-console
-$ trivy image evidences-$TODAY
+$ trivy image evidence-$TODAY
 ```
 
 ### Go to last layer of modifications:

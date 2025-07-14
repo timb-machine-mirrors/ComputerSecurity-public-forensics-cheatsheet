@@ -8,6 +8,6 @@ host1# dd if=/dev/sdX bs=4M | gzip -c > /tmp/mypath/image.dd.gz
 ```bash-console
 host1# dd if=/dev/sdX bs=4M | gzip -c > /tmp/mypath/image.dd.gz
 host1# dd if=/dev/sdX bs=4M | gzip -c | nc forensics [PORT]
-forensics$ nc -v -l -p [PORT] > ~/evidences/image.dd.gz
+forensics$ nc -v -l -p [PORT] > ~/evidence/image.dd.gz
 ```
 
