@@ -2,7 +2,8 @@
 
 ## Full memory:
 ```bash-console
-host1# ./avml /tmp/mypath/memory.dmp
+host1# ./avml /dev/stdout | nc forensics [PORT]
+( OR local) host1# ./avml $(hostname).dmp
 ```
 ## Processes:
 ```bash-console
