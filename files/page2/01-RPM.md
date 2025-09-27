@@ -1,5 +1,14 @@
 # Verifying RPM packages
 
+### Verify packages
+
+```bash-console
+# All
+$ rpm -Va --noconfig #all
+# Verify that all files in /lib are owned by a package
+$ find /lib -type f -exec sh -c "rpm -qf {}>/dev/null||echo {}" \;
+```
+
 ### Verify that a binary (sshd) has not been modified
 
 ```bash-console
