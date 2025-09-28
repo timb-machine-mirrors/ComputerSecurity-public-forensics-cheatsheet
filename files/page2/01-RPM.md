@@ -1,11 +1,9 @@
 # Verifying RPM packages
 
-### Verify packages
+### Verify packages / owned by package
 
 ```bash-console
-# All
 $ rpm -Va --noconfig #all
-# Verify that all files in /lib are owned by a package
 $ find /lib -type f -exec sh -c "rpm -qf {}>/dev/null||echo {}" \;
 ```
 
