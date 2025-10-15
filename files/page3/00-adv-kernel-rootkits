@@ -1,0 +1,13 @@
+# Advanced check kernel rootkits
+
+One byte read ftrace hooks
+
+```bash-console
+host1# diff -ur <(cat /sys/kernel/tracing/enabled_functions) <(dd if=/sys/kernel/tracing/enabled_functions bs=1)
+```
+
+One byte read kallsyms
+
+```bash-console
+host1# diff -ur <(cat /proc/kallsyms) <(dd if=/proc/kallsyms bs=1)
+```
