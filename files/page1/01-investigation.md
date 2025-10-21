@@ -1,7 +1,7 @@
 # Investigation Timeline
 
 ```bash-console
-forensics$ script ~/evidence/investigation-host1.txt
+for1$ script ~/evidence/investigation-host1.txt
 host1$ export PS1='[\D{%FT%T%z}] \u@\h \w\$ '; unset HISTFILE
 ```
 

@@ -1,5 +1,5 @@
 ## Considerations
-- Live collection of data may tamper evidence such as access times, memory, disk, etc.
+- Live collection of data tampers evidence such as access times, memory, disk, etc.
 - /tmp/mypath is just a reference, it’s recommended to use external mounted FS or forward data directly to a proxy and don’t host evidence on the investigated host.
 - Network capture should be done on the interface with internet access.
 - Disable log rotation of the central services such as DNS, firewall might be useful in longer investigations.
