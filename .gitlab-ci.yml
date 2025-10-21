@@ -8,7 +8,7 @@ stages:
 build:
   stage: build_sheet
   image: 
-    name: gitlab-registry.cern.ch/computersecurity/public/tools/cheatsheet-builder:v1.0.0 
+    name: gitlab-registry.cern.ch/computersecurity/public/tools/cheatsheet-builder:v2.0.0 
     entrypoint: [""]
   variables:
     CHEAT_TITLE: "Linux Forensics Cheatsheet"
@@ -18,10 +18,12 @@ build:
     - cp -r $CI_PROJECT_DIR/files /data/
     - cd /data;./render.sh
     - cp /data/out/cheatsheet.pdf $CI_PROJECT_DIR/
+    - cp /data/out/cheatsheet.md $CI_PROJECT_DIR/
   artifacts:
     when: always
     paths: 
       - cheatsheet.pdf 
+      - cheatsheet.md 
   rules:
     - if: $CI_COMMIT_TAG
   
@@ -30,6 +32,7 @@ upload:
   image: registry.cern.ch/docker.io/curlimages/curl:8.11.0
   script:
     - 'curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file cheatsheet.pdf "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/forensics-cheatsheet/${CI_COMMIT_TAG}/cern-forensics-cheatsheet-$CI_COMMIT_TAG.pdf"'
+    - 'curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file cheatsheet.md "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/forensics-cheatsheet/${CI_COMMIT_TAG}/cern-forensics-cheatsheet-$CI_COMMIT_TAG.md"'
   rules:
     - if: $CI_COMMIT_TAG
 
@@ -38,8 +41,10 @@ release:
   image: registry.gitlab.com/gitlab-org/release-cli:latest
   script: 
     - FILE_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/forensics-cheatsheet/${CI_COMMIT_TAG}/cern-forensics-cheatsheet-$CI_COMMIT_TAG.pdf"
+    - FILE_MD_URL="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/forensics-cheatsheet/${CI_COMMIT_TAG}/cern-forensics-cheatsheet-$CI_COMMIT_TAG.md"
     - release-cli create --name "Release $CI_COMMIT_TAG" --description "Forensics cheatsheet" 
       --tag-name $CI_COMMIT_TAG 
       --assets-link '{"name":"cern-forensics-cheatsheet-'$CI_COMMIT_TAG'.pdf","url":"'"$FILE_URL"'","link_type":"package"}'
+      --assets-link '{"name":"cern-forensics-cheatsheet-'$CI_COMMIT_TAG'.md","url":"'"$FILE_MD_URL"'","link_type":"package"}'
   rules:
     - if: $CI_COMMIT_TAG
