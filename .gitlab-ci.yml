@@ -8,7 +8,7 @@ stages:
 build:
   stage: build_sheet
   image: 
-    name: gitlab-registry.cern.ch/computersecurity/public/tools/cheatsheet-builder:v2.0.1 
+    name: gitlab-registry.cern.ch/computersecurity/public/tools/cheatsheet-builder:v2.0.2 
     entrypoint: [""]
   variables:
     CHEAT_TITLE: "Linux Forensics Cheatsheet"
