@@ -6,9 +6,9 @@ host1# dnf debuginfo-install kernel-$(uname -r)
 for1$ dwarf2json linux --system-map /boot/System.map-$(uname -r) --elf /usr/lib/debug/lib/modules/$(uname -r)/vmlinux > mycustom.json
 ```
  
-### List processes (with mycustom.json in local dir)
+### List processes (carving, mycustom.json in pwd)
 ```bash-console
-for1$ ./vol.py -s . --offline -f MYAVML_FILE linux.pslist
+for1$ ./vol.py -s . --offline -f MYAVML_FILE linux.psscan
 ```
 
 ### List network
